@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<title>Meu Controle</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172b4d;--muted:#718096;--line:#e7ecf3;--blue:#3977e8;--blue-soft:#edf4ff;--green:#159b68;--red:#dc5b62;--shadow:0 8px 28px rgba(31,55,90,.06)}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:var(--wallpaper,none);background-size:cover;background-position:center center;background-attachment:fixed;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:20px 16px 96px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 22px}.brand{font-size:22px;font-weight:800;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px}.avatar{width:42px;height:42px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);font-size:20px}.monthrow{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}.monthrow h2{font-size:16px;margin:0}.monthrow input{border:0;background:transparent;color:var(--muted);font-size:13px}.balance{background:linear-gradient(135deg,#3475e8,#5b91f0);color:white;border-radius:22px;padding:22px;box-shadow:var(--shadow)}.balance small{opacity:.85}.balance h1{font-size:32px;letter-spacing:-1px;margin:5px 0 18px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat,.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:18px;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.section{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section h3{margin:0;font-size:16px}.link{border:0;background:none;color:var(--blue);font-weight:650}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.action{border:1px solid var(--line);background:white;border-radius:16px;padding:14px 8px;text-align:center;color:var(--ink);box-shadow:var(--shadow)}.action b{display:block;font-size:22px;margin-bottom:5px;color:var(--blue)}.action span{font-size:12px}.progress{height:8px;background:#e9eef6;border-radius:10px;overflow:hidden;margin:10px 0 5px}.progress i{display:block;height:100%;width:0;background:var(--blue);border-radius:10px}.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.dot{width:38px;height:38px;border-radius:13px;background:var(--blue-soft);display:grid;place-items:center}.itemmain{flex:1;min-width:0}.itemmain b{display:block;font-size:14px}.itemmain small{color:var(--muted);font-size:12px}.amount{font-weight:750;white-space:nowrap}.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr)}.nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px}.nav button span{display:block;font-size:20px;margin-bottom:2px}.nav button.active{color:var(--blue);font-weight:750}.page{display:none}.page.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);outline-color:var(--blue)}.primary{border:0;border-radius:13px;padding:13px 16px;background:var(--blue);color:white;font-weight:750}.secondary{border:1px solid var(--line);border-radius:13px;padding:12px;background:white;color:var(--ink);font-weight:650}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar select{border:1px solid var(--line);border-radius:10px;padding:9px;background:white}.empty{text-align:center;color:var(--muted);padding:28px 10px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);background:#f0f4fa;padding:12px;border-radius:12px;margin-top:12px}.wallpaper-preview{width:100%;height:130px;border:1px solid var(--line);border-radius:14px;background:#edf1f7 center/cover no-repeat;margin:12px 0}.wallpaper-actions{display:flex;gap:8px;flex-wrap:wrap}.goalrow{display:flex;justify-content:space-between;gap:10px}.goalrow strong{font-size:17px}@media(min-width:600px){.app{padding-top:28px}.balance h1{font-size:38px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div><div class="brand">Meu Controle</div><div class="sub">Sua vida financeira organizada</div></div><div class="avatar">◈</div></header>
+
+<section id="dashboard" class="page active">
+ <div class="monthrow"><h2>Visão geral</h2><input id="monthFilter" type="month"></div>
+ <div class="balance"><small>Saldo do mês</small><h1 id="balance">R$ 0,00</h1><div class="stats" style="margin:0"><div><small>↑ Entradas</small><div id="income" style="font-weight:750">R$ 0,00</div></div><div><small>↓ Saídas</small><div id="expense" style="font-weight:750">R$ 0,00</div></div></div></div>
+ <div class="section"><h3>Acesso rápido</h3></div>
+ <div class="actions"><button class="action" onclick="openForm('income')"><b>＋</b><span>Receita</span></button><button class="action" onclick="openForm('expense')"><b>−</b><span>Despesa</span></button><button class="action" onclick="go('cards')"><b>▣</b><span>Cartões</span></button></div>
+ <div class="section"><h3>Orçamento utilizado</h3><span id="budgetLabel" class="muted">Defina um limite</span></div>
+ <div class="card"><div class="progress"><i id="budgetBar"></i></div><div class="sub" id="budgetText">Cadastre um limite mensal nas configurações.</div><button class="link" onclick="setBudget()">Definir orçamento</button></div>
+ <div class="section"><h3>Movimentações recentes</h3><button class="link" onclick="go('movements')">Ver todas</button></div>
+ <div class="card" id="recent"><div class="empty">Suas movimentações aparecerão aqui.</div></div>
+</section>
+
+<section id="movements" class="page">
+ <div class="section"><h3>Movimentações</h3><button class="primary" onclick="openForm()">＋ Adicionar</button></div>
+ <div class="toolbar"><select id="typeFilter" onchange="renderMovements()"><option value="all">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select><select id="categoryFilter" onchange="renderMovements()"><option value="all">Todas as categorias</option></select></div>
+ <div class="card" id="movementList" style="margin-top:12px"><div class="empty">Nenhuma movimentação cadastrada.</div></div>
+</section>
+
+<section id="cards" class="page">
+ <div class="section"><h3>Cartões de crédito</h3><button class="primary" onclick="addCard()">＋ Cartão</button></div>
+ <div class="card" id="cardList"><div class="empty">Cadastre seu cartão para acompanhar as compras e faturas.</div></div>
+ <div class="notice">Nesta primeira versão, as compras no cartão ficam registradas como despesas e podem ser identificadas pelo nome do cartão. O controle de parcelas e fechamento automático será uma próxima melhoria.</div>
+</section>
+
+<section id="planning" class="page">
+ <div class="section"><h3>Planejamento</h3></div>
+ <div class="card">
+  <h3 style="margin-top:0">Seu orçamento mensal</h3>
+  <div class="field"><label>Limite de gastos do mês (R$)</label><input id="budgetInput" type="number" min="0" step=".01" placeholder="Ex.: 1500"></div>
+  <button class="primary" style="margin-top:12px" onclick="saveBudget()">Salvar orçamento</button>
+ </div>
+ <div class="section"><h3>Organização dos recebimentos</h3></div>
+ <div class="card"><p style="margin-top:0">Você pode registrar cada recebimento separadamente, por exemplo, uma parte no dia 20 e outra no dia 5.</p><button class="secondary" onclick="openForm('income')">＋ Registrar recebimento</button></div>
+ <div class="section"><h3>Personalização</h3></div>
+ <div class="card"><h3 style="margin-top:0">Papel de parede geral</h3><p class="sub">Escolha uma foto da galeria. Ela será aplicada ao fundo de todas as abas do Meu Controle.</p><div id="wallpaperPreview" class="wallpaper-preview" aria-label="Prévia do papel de parede"></div><input id="wallpaperInput" class="hidden" type="file" accept="image/*" onchange="setWallpaper(event)"><div class="wallpaper-actions"><button class="primary" onclick="document.getElementById('wallpaperInput').click()">Escolher foto da galeria</button><button class="secondary" onclick="removeWallpaper()">Remover foto</button></div><p class="sub">A imagem fica salva neste navegador e aparelho. Para evitar ocupar muito espaço, o aplicativo reduz e comprime a foto automaticamente.</p></div>
+ <div class="section"><h3>Dados e segurança</h3></div>
+ <div class="card"><p style="margin-top:0">Seus dados ficam salvos neste navegador, neste aparelho.</p><button class="secondary" onclick="exportData()">Exportar backup</button> <button class="secondary" onclick="document.getElementById('importFile').click()">Importar backup</button><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"><p class="sub">Faça backups periódicos. Limpar os dados do navegador pode apagar seus registros.</p></div>
+</section>
+
+<div class="nav"><div class="navinner"><button class="active" data-page="dashboard" onclick="go('dashboard')"><span>⌂</span>Início</button><button data-page="movements" onclick="go('movements')"><span>↕</span>Movimentos</button><button data-page="cards" onclick="go('cards')"><span>▣</span>Cartões</button><button data-page="planning" onclick="go('planning')"><span>◷</span>Planejar</button></div></div>
+</main>
+
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#172b4d66;z-index:10;display:grid;place-items:end center;padding:12px">
+ <div style="background:#fff;width:min(600px,100%);border-radius:22px;padding:20px;max-height:90vh;overflow:auto">
+  <div class="section" style="margin-top:0"><h3 id="formTitle">Nova movimentação</h3><button class="link" onclick="closeForm()">Fechar ✕</button></div>
+  <form id="entryForm" class="formgrid">
+   <div class="field full"><label>Descrição</label><input id="description" required placeholder="Ex.: Salário, gasolina, internet"></div>
+   <div class="field"><label>Valor (R$)</label><input id="value" type="number" min=".01" step=".01" required placeholder="0,00"></div>
+   <div class="field"><label>Tipo</label><select id="entryType" onchange="updateCategories()"><option value="expense">Despesa</option><option value="income">Receita</option></select></div>
+   <div class="field"><label>Categoria</label><select id="category"></select></div>
+   <div class="field"><label>Data</label><input id="date" type="date" required></div>
+   <div class="field"><label>Pagamento</label><select id="payment"><option>Débito</option><option>Crédito</option><option>Pix</option><option>Dinheiro</option><option>Transferência</option></select></div>
+   <div class="field"><label>Cartão (se crédito)</label><input id="cardName" placeholder="Ex.: Nubank"></div>
+   <div class="field full"><button class="primary" type="submit">Salvar movimentação</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const KEY='meu-controle-v1';
+const WALLPAPER_KEY='meu-controle-wallpaper-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"entries":[],"cards":[],"budget":0}');
+const cats={expense:['Moradia','Alimentação','Transporte','Saúde','Lazer','Compras','Educação','Assinaturas','Contas','Outros'],income:['Salário','Extra','Investimentos','Presente','Outros']};
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='movements')renderMovements()}
+function openForm(type){document.getElementById('modal').classList.remove('hidden');document.getElementById('entryType').value=type||'expense';document.getElementById('date').value=today();document.getElementById('formTitle').textContent=type==='income'?'Nova receita':'Nova despesa';updateCategories()}
+function closeForm(){document.getElementById('modal').classList.add('hidden')}
+function updateCategories(){let t=document.getElementById('entryType').value;document.getElementById('category').innerHTML=cats[t].map(c=>`<option>${c}</option>`).join('')}
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();data.entries.unshift({id:Date.now(),description:description.value.trim(),value:Number(value.value),type:entryType.value,category:category.value,date:date.value,payment:payment.value,cardName:cardName.value.trim()});save();closeForm();e.target.reset();go('movements')});
+function monthEntries(){let m=document.getElementById('monthFilter').value||today().slice(0,7);return data.entries.filter(x=>x.date.slice(0,7)===m)}
+function render(){let es=monthEntries(),inc=es.filter(x=>x.type==='income').reduce((a,x)=>a+x.value,0),exp=es.filter(x=>x.type==='expense').reduce((a,x)=>a+x.value,0);document.getElementById('balance').textContent=money(inc-exp);document.getElementById('income').textContent=money(inc);document.getElementById('expense').textContent=money(exp);let pct=data.budget?Math.min(100,exp/data.budget*100):0;document.getElementById('budgetLabel').textContent=data.budget?Math.round(pct)+'%':'Defina um limite';document.getElementById('budgetBar').style.width=pct+'%';document.getElementById('budgetText').textContent=data.budget?money(exp)+' de '+money(data.budget)+' utilizados':'Cadastre um limite mensal nas configurações.';document.getElementById('budgetInput').value=data.budget||'';document.getElementById('recent').innerHTML=es.slice(0,5).map(itemHTML).join('')||'<div class="empty">Suas movimentações aparecerão aqui.</div>';renderMovements();renderCards();let opts=[...new Set(data.entries.map(x=>x.category))];document.getElementById('categoryFilter').innerHTML='<option value="all">Todas as categorias</option>'+opts.map(x=>`<option>${x}</option>`).join('')}
+function itemHTML(x){return `<div class="item"><div class="dot">${x.type==='income'?'↙':'↗'}</div><div class="itemmain"><b>${esc(x.description)}</b><small>${esc(x.category)} · ${new Date(x.date+'T12:00:00').toLocaleDateString('pt-BR')} · ${esc(x.payment)}${x.cardName?' · '+esc(x.cardName):''}</small></div><div class="amount ${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'} ${money(x.value)}</div></div>`}
+function renderMovements(){let t=document.getElementById('typeFilter').value,c=document.getElementById('categoryFilter').value;let es=data.entries.filter(x=>(t==='all'||x.type===t)&&(c==='all'||x.category===c));document.getElementById('movementList').innerHTML=es.map(x=>itemHTML(x)+`<div style="text-align:right;margin-top:-5px"><button class="link" onclick="removeEntry(${x.id})">Excluir</button></div>`).join('')||'<div class="empty">Nenhuma movimentação encontrada.</div>'}
+function removeEntry(id){if(confirm('Excluir esta movimentação?')){data.entries=data.entries.filter(x=>x.id!==id);save()}}
+function setBudget(){go('planning');document.getElementById('budgetInput').focus()}
+function saveBudget(){data.budget=Number(document.getElementById('budgetInput').value)||0;save();alert('Orçamento salvo!')}
+function addCard(){let n=prompt('Nome do cartão (ex.: Nubank):');if(n&&n.trim()){data.cards.push({name:n.trim()});save()}}
+function renderCards(){document.getElementById('cardList').innerHTML=data.cards.map((c,i)=>`<div class="item"><div class="dot">▣</div><div class="itemmain"><b>${esc(c.name)}</b><small>Compras no crédito podem ser identificadas pelo nome do cartão.</small></div><button class="link" onclick="removeCard(${i})">Excluir</button></div>`).join('')||'<div class="empty">Cadastre seu cartão para acompanhar suas compras.</div>'}
+function removeCard(i){data.cards.splice(i,1);save()}
+function exportData(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='backup-meu-controle.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.entries)||!Array.isArray(d.cards))throw 0;data=d;save();alert('Backup importado!')}catch(_){alert('Não foi possível ler esse backup.')}};r.readAsText(f)}
+
+function applyWallpaper(){const image=localStorage.getItem(WALLPAPER_KEY);document.body.style.setProperty('--wallpaper',image?`linear-gradient(rgba(245,247,251,.76),rgba(245,247,251,.76)),url("${image}")`:'none');const preview=document.getElementById('wallpaperPreview');if(preview)preview.style.backgroundImage=image?`url("${image}")`:'none'}
+function setWallpaper(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Escolha um arquivo de imagem.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const compressed=canvas.toDataURL('image/jpeg',.72);try{localStorage.setItem(WALLPAPER_KEY,compressed);applyWallpaper();alert('Papel de parede atualizado em todas as abas!')}catch(error){alert('Não foi possível salvar esta foto. Tente uma imagem menor ou com menos resolução.')}event.target.value=''};img.onerror=()=>alert('Não foi possível abrir esta imagem.');img.src=reader.result};reader.readAsDataURL(file)}
+function removeWallpaper(){localStorage.removeItem(WALLPAPER_KEY);applyWallpaper();document.getElementById('wallpaperInput').value='';alert('Papel de parede removido.')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+applyWallpaper();document.getElementById('monthFilter').value=today().slice(0,7);document.getElementById('monthFilter').addEventListener('change',render);render();
+</script>
+</body></html>
